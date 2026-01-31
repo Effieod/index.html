@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wil je mijn Valentijn zijn? ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff5f9e, #ffc1d9);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: #fff0f6;
+      padding: 30px 20px;
+      border-radius: 25px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      width: 90%;
+      max-width: 400px;
+      z-index: 2;
+    }
+
+    h1 { font-size: 1.8em; margin-bottom: 10px; color: #d6336c; }
+    h2 { font-size: 1.1em; margin-bottom: 25px; color: #c2255c; }
+
+    button {
+      font-size: 1.2em;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      width: 120px;
+    }
+
+    #yesBtn { background-color: #ff4d6d; color: white; }
+    #noBtn { background-color: #adb5bd; color: white; position: absolute; }
+
+    .heart-big { font-size: 3.2em; animation: pulse 1.5s infinite; margin-bottom: 10px; }
+
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+    .heart-confetti {
+      position: fixed;
+      top: -20px;
+      font-size: 20px;
+      animation: fall linear forwards;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="heart-big">❤️</div>
+    <h1>Wil je mijn Valentijn zijn?</h1>
+    <h2>14 februari 💌</h2>
+    <button id="yesBtn" onclick="yesClicked()">Ja</button>
+    <button id="noBtn">Nee</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+
+    function moveButton() {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+
+    noBtn.addEventListener('mouseover', moveButton);
+    noBtn.addEventListener('touchstart', moveButton);
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;text-align:center;padding:20px;background:linear-gradient(135deg,#ff5f9e,#ffc1d9);">
+          <h1 style='font-size:2em;color:#fff;'>Goeie keuze 💕</h1>
+          <h2 style='color:#fff;'>We gaan er een mooie Valentijn van maken ❤️</h2>
+          <h3 style='color:#fff;'>14 februari 💖</h3>
+        </div>
+      `;
+      startHeartConfetti();
+    }
+
+    function startHeartConfetti() {
+      for (let i = 0; i < 200; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart-confetti');
+        heart.innerText = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+        heart.style.fontSize = Math.random() * 22 + 14 + 'px';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }
+    }
+  </script>
+</body>
+</html>
